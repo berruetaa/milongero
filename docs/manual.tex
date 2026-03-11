@@ -1,0 +1,74 @@
+\documentclass[charis, spacing=1.5]{../milongero}
+\usepackage[spanish,es-tabla]{babel}
+
+\title{Manual de Usuario}
+\subtitle{Referencia oficial de la clase \texttt{milongero.cls}}
+\author{Sebastián Berrueta}
+\subject{Documentación}
+\institucion{Proyecto Milongero}
+\coverimage{../figures/cover.jpg}
+
+\begin{document}
+
+\makecover
+\tableofcontents
+
+\chapter{Introducción}
+Este manual se compila utilizando la propia clase \texttt{milongero.cls}, sirviendo como una demostración viva de sus capacidades y estructura.
+
+La clase está basada en \texttt{book} y proporciona una base sólida para informes profesionales, incluyendo una configuración tipográfica cuidada, comandos personalizados para portadas y entornos destacados.
+
+\chapter{Instalación y Uso}
+\section{Requisitos}
+Para sacar el máximo provecho de las fuentes (como Satoshi o Cabinet), se recomienda compilar el documento usando \textbf{XeLaTeX} o \textbf{LuaLaTeX}. Las fuentes requeridas deben estar en la carpeta \texttt{fonts/} relativa a la ubicación de la clase \texttt{milongero.cls}.
+
+\section{Inicialización}
+Un documento mínimo se vería así:
+
+\begin{lstlisting}[language=TeX]
+\documentclass[satoshi, spacing=1.5]{milongero}
+\usepackage[spanish]{babel}
+
+\title{Mi Documento}
+\coverimage{figures/cover.jpg}
+
+\begin{document}
+    \makecover
+    Contenido...
+\end{document}
+\end{lstlisting}
+
+\chapter{Opciones de la Clase}
+Puedes modificar la apariencia pasando opciones a la clase.
+
+\section{Fuentes}
+\begin{itemize}
+    \item \texttt{charis}: Usa la fuente Charis SIL (predeterminada).
+    \item \texttt{satoshi}: Usa la fuente Satoshi (sans-serif, moderna).
+    \item \texttt{arial}: Usa la fuente Arial.
+\end{itemize}
+
+\section{Interlineado}
+\begin{itemize}
+    \item \texttt{spacing=1}: Interlineado simple.
+    \item \texttt{spacing=1.5}: Interlineado 1.5 líneas.
+    \item \texttt{spacing=2}: Interlineado doble.
+\end{itemize}
+
+\chapter{Comandos y Entornos}
+
+\section{La Portada}
+El comando \verb|\makecover| genera una portada visualmente atractiva utilizando TikZ. Asegúrate de configurar los metadatos (\verb|\title|, \verb|\subtitle|, \verb|\author|, \verb|\institucion|, \verb|\subject|, \verb|\coverimage|) en el preámbulo. El logo blanco debe ubicarse en \texttt{figures/logo-white.pdf}.
+
+\section{Entorno \texttt{defin}}
+
+El entorno \texttt{defin} se usa para destacar texto. Por ejemplo:
+
+\begin{defin}
+    \textbf{Definición:} \texttt{milongero.cls} es una clase LaTeX optimizada para la creación de informes de alta calidad con un esfuerzo mínimo de configuración.
+\end{defin}
+
+Puedes personalizar su color modificando el color \texttt{definbg} en el preámbulo:
+\verb|\colorlet{definbg}{blue!10!white}|
+
+\end{document}
