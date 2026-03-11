@@ -33,6 +33,10 @@
 \DeclareOption{spacing=2}{\def\milongero@spacing{2}}
 
 \ProcessOptions
+
+%% Save the class path early, before any other packages change \@filef@und
+\edef\milongerorawpath{\@filef@und}
+
 \LoadClass[12pt,oneside]{book}
 
 %% Paquetes principales en el documento
@@ -72,8 +76,18 @@
 \RequirePackage{fix-cm}
 \RequirePackage{mdframed}
 \RequirePackage{setspace}   % Para gestionar el interlineado
+\RequirePackage{xstring}    % Para manipulación de strings
 
 \tracinglostchars=2
+
+%% Obtener el directorio relativo de la clase
+\StrDel{\milongerorawpath}{"}[\milongerounquoted]
+\StrDel{\milongerounquoted}{ }[\milongerounquoted]
+\StrGobbleRight{\milongerounquoted}{13}[\milongerodir]
+
+\IfStrEq{\milongerodir}{}{%
+  \def\milongerodir{./}%
+}{}%
 
 %% Establecer comandos para el subtítulo, materia, afiliación, imagen de portada, tabla de autores
 \newcommand*{\subtitle}[1]{\def\@subtitle{#1}}
@@ -92,6 +106,7 @@
 \definecolor{ColorA}{HTML}{FFB20F} % Color dorado
 \definecolor{ColorB}{HTML}{0FFF96} % Color verde claro
 \definecolor{ColorC}{HTML}{BD0FFF} % Color morado
+\definecolor{title}{HTML}{FFB20F}  % Color para el título en la portada
 
 %% ----------------------------------------------------------------------
 %%    Configurando las fuentes
@@ -112,7 +127,7 @@
     %% Configurar la fuente principal según la opción
     \ifstrequal{\milongero@font@choice}{satoshi}{
         \setmainfont[
-            Path = fonts/Satoshi/,
+            Path = \milongerodir fonts/Satoshi/,
             Extension = .otf,
             UprightFont = *-Regular,
             BoldFont = *-Bold,
@@ -121,14 +136,14 @@
         ]{Satoshi}
 
         \setsansfont[
-            Path = fonts/Satoshi/,
+            Path = \milongerodir fonts/Satoshi/,
             Extension = .otf,
             ItalicFont = Satoshi-Italic
         ]{Satoshi-Italic}
     }{
     \ifstrequal{\milongero@font@choice}{charis}{
         \setmainfont[
-            Path = fonts/Charis_SIL/,
+            Path = \milongerodir fonts/Charis_SIL/,
             Extension = .ttf,
             UprightFont = *-Regular,
             BoldFont = *-Bold,
@@ -137,18 +152,19 @@
         ]{CharisSIL}
 
         \setsansfont[
-            Path = fonts/Charis_SIL/,
+            Path = \milongerodir fonts/Charis_SIL/,
             Extension = .ttf,
             ItalicFont = CharisSIL-Italic
         ]{CharisSIL-Italic}
     }{
     \ifstrequal{\milongero@font@choice}{arial}{
+        % Fallback para evitar errores si no está Arial.
         \setmainfont{Arial}
         \setsansfont{Arial}
     }{
         %% Fuente por defecto (Charis SIL)
         \setmainfont[
-            Path = fonts/Charis_SIL/,
+            Path = \milongerodir fonts/Charis_SIL/,
             Extension = .ttf,
             UprightFont = *-Regular,
             BoldFont = *-Bold,
@@ -157,7 +173,7 @@
         ]{CharisSIL}
 
         \setsansfont[
-            Path = fonts/Charis_SIL/,
+            Path = \milongerodir fonts/Charis_SIL/,
             Extension = .ttf,
             ItalicFont = CharisSIL-Italic
         ]{CharisSIL-Italic}
@@ -165,26 +181,26 @@
 
     %% Configurar otras fuentes
     \setmathsf[
-        Path = fonts/Satoshi/,
+        Path = \milongerodir fonts/Satoshi/,
         Extension = .otf,
         UprightFont = *-Regular
     ]{Satoshi}
 
-    \setmathtt{Arial}
+    %\setmathtt{Arial} % No está incluida localmente, puede fallar si no está instalada.
 
     \newfontfamily\titlestyle[
-        Path = fonts/Cabinet/,
+        Path = \milongerodir fonts/Cabinet/,
         Extension = .otf,
         BoldFont = CabinetGrotesk-Bold
     ]{CabinetGrotesk-Medium}
 
     \newfontfamily\largetitlestyle[
-        Path = fonts/Cabinet/,
+        Path = \milongerodir fonts/Cabinet/,
         Extension = .otf,
     ]{CabinetGrotesk-Regular}
 
     \newfontfamily\gloentrance[
-        Path = fonts/Cabinet/,
+        Path = \milongerodir fonts/Cabinet/,
         Extension = .otf,
     ]{CabinetGrotesk-Bold}
 
@@ -310,7 +326,7 @@
 
         %% Agregar el logo en la parte inferior izquierda
         \node[above right=10mm] at (current page.south west) {%
-            \includegraphics[width=0.35\linewidth]{figures/logo-white.pdf}};
+            \includegraphics[width=0.35\linewidth]{\milongerodir figures/logo-white.pdf}};
 
         %% Agregar el banner con el título, subtítulo, materia y autor(es)
         \node[below=2cm,fill=black!85,minimum width={\paperwidth},inner ysep=25pt,opacity=0.6,text opacity=1] at (current page.north) {%
