@@ -1,0 +1,46 @@
+# LaTeX build files
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.pdf
+*.xdv
+*.idx
+*.ilg
+*.ind
+*.lof
+*.lot
+*.nav
+*.snm
+*.vrb
+
+# Test logs
+*_log.txt
+missfont.log
+
+# Mac OS X
+.DS_Store
+
+# Generated figures from tests
+figures/*_gen.*
+
+# TeX editors
+*.texi
+*.bak
+*.sav
+*.tex.bak
+*.tcp
+*.tps
+*.prj
+
+# Exceptions for required output
+!docs/manual.pdf
+!examples/demo.pdf
+!templates/main.pdf
+!figures/logo-white.pdf
+!figures/cover.pdf

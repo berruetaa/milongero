@@ -1,0 +1,79 @@
+% ==============================================================================
+% PLANTILLA PRINCIPAL DE MILONGERO.CLS
+% ==============================================================================
+% Opciones disponibles para la clase:
+% - Fuentes: satoshi, charis, arial (por defecto: charis)
+% - Interlineado: spacing=1, spacing=1.5, spacing=2 (por defecto: 1.5)
+%
+% Ejemplo: \documentclass[satoshi, spacing=1.5]{../milongero}
+% ==============================================================================
+
+\documentclass[satoshi, spacing=1.5]{../milongero}
+
+% Configuración del idioma
+\usepackage[spanish,es-tabla]{babel}
+
+% Cargar variables personales
+\input{config_personal.tex}
+
+\begin{document}
+
+% Generar la portada
+\makecover
+
+% Índice de contenidos
+\frontmatter
+\tableofcontents
+
+\mainmatter
+
+% ==============================================================================
+% CAPÍTULO DE EJEMPLO
+% ==============================================================================
+\chapter{Introducción}
+
+Este es un documento de ejemplo creado utilizando la plantilla \texttt{milongero.cls}. Esta clase está diseñada para crear informes y documentos profesionales de manera rápida y estructurada.
+
+\section{Sección Principal}
+Aquí puedes comenzar a escribir tu contenido. La clase configura automáticamente las fuentes, los márgenes y los estilos de los títulos.
+
+\subsection{Una subsección}
+El diseño de \texttt{milongero.cls} utiliza una estructura limpia. Puedes incluir listas fácilmente:
+\begin{itemize}
+    \item Primer elemento.
+    \item Segundo elemento.
+    \item Tercer elemento.
+\end{itemize}
+
+\section{Comandos y Entornos Personalizados}
+
+La clase incluye un entorno especial llamado \texttt{defin} que puedes usar para destacar definiciones o conceptos importantes.
+
+\begin{defin}
+    \textbf{Entorno de definición:} Este es el entorno \texttt{defin}. Destaca el texto con un recuadro y un color de fondo para hacerlo resaltar sobre el resto del documento.
+\end{defin}
+
+\chapter{Segundo Capítulo}
+
+En este capítulo podemos incluir otros elementos comunes en documentos \LaTeX, como figuras, tablas y ecuaciones.
+
+\section{Tablas y Figuras}
+
+La clase carga automáticamente los paquetes \texttt{tabularx}, \texttt{booktabs} y \texttt{graphicx}, lo que facilita la inclusión de estos elementos con calidad profesional.
+
+\subsection{Ejemplo de Tabla}
+\begin{table}[H]
+    \centering
+    \begin{tabular}{llr}
+        \toprule
+        \textbf{Concepto} & \textbf{Descripción} & \textbf{Valor} \\
+        \midrule
+        Item 1 & Descripción del primer ítem & 10.0 \\
+        Item 2 & Descripción del segundo ítem & 25.5 \\
+        Item 3 & Descripción del tercer ítem & 5.2 \\
+        \bottomrule
+    \end{tabular}
+    \caption{Ejemplo de una tabla simple.}
+\end{table}
+
+\end{document}
