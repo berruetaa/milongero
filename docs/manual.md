@@ -28,7 +28,7 @@ Este manual te guiará para configurar y usar la clase LaTeX `milongero.cls`.
     Puedes agregar este repositorio como un submódulo de Git en tu proyecto o simplemente copiar el archivo `milongero.cls` y la carpeta `fonts/` a tu directorio de trabajo.
 
     ```bash
-    git clone https://github.com/tu-usuario/milongero.git
+    git clone https://github.com/berruetaa/milongero.git
     ```
 
 2.  **Uso en tu proyecto:**
