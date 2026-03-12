@@ -34,7 +34,7 @@ Puedes integrar `milongero.cls` en tus proyectos de varias maneras. La más reco
 
 1.  Clona el repositorio en tu máquina local:
     ```bash
-    git clone https://github.com/tu-usuario/milongero.git mi_nuevo_proyecto
+    git clone https://github.com/berruetaa/milongero.git mi_nuevo_proyecto
     cd mi_nuevo_proyecto
     ```
 2.  Copia la plantilla principal o el ejemplo y comienza a editar:
@@ -49,7 +49,7 @@ Si ya tienes un proyecto Git y quieres incluir `milongero` como una dependencia 
 
 1.  Añade el repositorio como submódulo:
     ```bash
-    git submodule add https://github.com/tu-usuario/milongero.git lib/milongero
+    git submodule add https://github.com/berruetaa/milongero.git lib/milongero
     ```
 2.  En tu archivo `.tex` principal, referencia la clase relativa al submódulo:
     ```latex
